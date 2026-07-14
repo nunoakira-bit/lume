@@ -221,6 +221,7 @@
   .plans-note{text-align:center;color:var(--muted-2);font-size:13.5px;margin-bottom:44px}
   .pgroup{display:none}
   .pgroup.show{display:block;animation:fade .5s}
+  .pgroup.show .reveal{opacity:1;transform:none}
   .pgrid{display:grid;gap:24px;justify-content:center;grid-template-columns:repeat(auto-fit,minmax(300px,360px))}
   .pcard{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:28px;padding:34px 30px;box-shadow:var(--shadow-sm);transition:.4s;display:flex;flex-direction:column}
   .pcard:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
@@ -371,6 +372,36 @@
     *{animation:none!important;transition:none!important}
     .hero-l .pill,.hero-l h1,.hero-l p,.hero-cta,.hero-trust,.hero-photo,.fcard,.reveal{opacity:1!important;transform:none!important}
   }
+  /* especialidades */
+  .espgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:6px}
+  .esp{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 16px;transition:transform .25s,box-shadow .25s,border-color .25s}
+  .esp:hover{transform:translateY(-3px);border-color:transparent;box-shadow:0 20px 42px -24px rgba(14,31,77,.4)}
+  .esp .en{display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque';font-weight:600;font-size:14.5px;color:var(--navy);margin-bottom:5px;line-height:1.2}
+  .esp .en i{width:7px;height:7px;border-radius:50%;background:var(--grad);flex:none}
+  .esp small{font-size:12px;color:var(--muted);line-height:1.45;display:block}
+  .esp-more{text-align:center;margin-top:26px;font-size:14.5px;color:var(--muted)}
+  @media(max-width:980px){.espgrid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:680px){.espgrid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:430px){.espgrid{grid-template-columns:1fr}}
+  /* vital scan teaser */
+  .vsband{position:relative;overflow:hidden;border-radius:34px;padding:clamp(34px,5vw,58px);
+    background:linear-gradient(120deg,#0e1f4d,#1a3aa6);color:#fff;box-shadow:var(--shadow);
+    display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  .vsband::after{content:"";position:absolute;top:-120px;right:-80px;width:360px;height:360px;border-radius:50%;
+    background:radial-gradient(circle,rgba(21,184,207,.35),transparent 62%);pointer-events:none}
+  .vsband .vspill{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:1.2px;
+    text-transform:uppercase;color:#8fe3f0;background:rgba(21,184,207,.16);padding:8px 14px;border-radius:30px;margin-bottom:18px}
+  .vsband h2{font-family:'Bricolage Grotesque';font-size:clamp(26px,3.4vw,38px);font-weight:700;line-height:1.08;letter-spacing:-.02em}
+  .vsband p{color:#c7d3f0;font-size:16px;line-height:1.6;margin:16px 0 24px;max-width:52ch}
+  .vsband .vsstats{display:flex;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+  .vsband .vsstats .vn{font-family:'Bricolage Grotesque';font-size:30px;font-weight:700;background:linear-gradient(100deg,#7fe0f0,#9db6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .vsband .vsstats small{display:block;color:#aebbdd;font-size:12.5px;margin-top:2px}
+  .vsband .vscard{position:relative;z-index:2;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:24px;padding:26px}
+  .vsband .vscard .row{display:flex;align-items:center;gap:11px;padding:9px 0;font-size:14px;color:#e7edfb}
+  .vsband .vscard .row svg{width:22px;height:22px;flex:none}
+  .vsband .btn-light{margin-top:24px}
+  @media(max-width:860px){.vsband{grid-template-columns:1fr;gap:26px}}
 </style>
 </head>
 <body>
@@ -400,9 +431,10 @@
     <div class="nav-links">
       <a href="#top">Início</a>
       <a href="#servicos">Serviços</a>
-      <a href="#jornada">Jornada</a>
+      <a href="#especialidades">Especialidades</a>
+      <a href="vital-scan.html">Vital Scan</a>
       <a href="#planos">Planos</a>
-      <a href="#clube">Clube de benefícios</a>
+      <a href="clube.html">Clube</a>
       <a href="#contato">Contato</a>
     </div>
     <div class="nav-right">
@@ -418,9 +450,11 @@
   <button class="mclose" id="mclose">×</button>
   <a href="#top">Início</a>
   <a href="#servicos">Serviços</a>
+  <a href="#especialidades">Especialidades</a>
+  <a href="vital-scan.html">Vital Scan</a>
   <a href="#jornada">Jornada</a>
   <a href="#planos">Planos</a>
-  <a href="#clube">Clube de benefícios</a>
+  <a href="clube.html">Clube de Benefícios</a>
   <a href="#contato">Contato</a>
   <a href="#planos" class="btn btn-primary" style="justify-content:center">Assinar agora →</a>
 </div>
@@ -434,7 +468,7 @@
       <p>Consultas com clínico geral, especialistas e psicólogos na palma da sua mão. Uma experiência digital simples, segura e acolhedora para você e sua família.</p>
       <div class="hero-cta">
         <a href="#planos" class="btn btn-primary">Conheça os planos <span class="arr">→</span></a>
-        <a href="construcao.html" class="btn btn-ghost">Falar no WhatsApp</a>
+        <a href="https://wa.me/5541998190259?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20a%20Lume%20Sa%C3%BAde%20Digital." class="btn btn-ghost" target="_blank" rel="noopener">Falar no WhatsApp</a>
       </div>
       <div class="hero-trust">
         <div class="avatars"><i></i><i></i><i></i><i></i></div>
@@ -605,6 +639,84 @@
 </section>
 
 <!-- PLANS -->
+
+<!-- ESPECIALIDADES -->
+<section class="sec wrap" id="especialidades">
+  <div class="sec-head center reveal">
+    <span class="pill"><span class="d"></span>Rede de especialistas</span>
+    <h2>Mais de 40 especialidades, a um toque</h2>
+    <p>Uma rede completa de médicos e profissionais de saúde, prontos para atender você e sua família online, com encaminhamento a partir do clínico geral.</p>
+  </div>
+  <div class="espgrid reveal">
+      <div class="esp"><div class="en"><i></i>Cardiologista</div><small>Coração e circulação sanguínea.</small></div>
+      <div class="esp"><div class="en"><i></i>Dermatologista</div><small>Pele, cabelos, unhas e mucosas.</small></div>
+      <div class="esp"><div class="en"><i></i>Endocrinologista</div><small>Hormônios, tireoide e diabetes.</small></div>
+      <div class="esp"><div class="en"><i></i>Geriatra</div><small>Saúde e qualidade de vida do idoso.</small></div>
+      <div class="esp"><div class="en"><i></i>Ginecologista / Obstetra</div><small>Saúde da mulher, gestação e parto.</small></div>
+      <div class="esp"><div class="en"><i></i>Ortopedista</div><small>Ossos, articulações, lesões e traumas.</small></div>
+      <div class="esp"><div class="en"><i></i>Alergista / Imunologista</div><small>Alergias e sistema imunológico.</small></div>
+      <div class="esp"><div class="en"><i></i>Angiologista</div><small>Veias, artérias e circulação.</small></div>
+      <div class="esp"><div class="en"><i></i>Coloproctologista</div><small>Intestino, reto e ânus.</small></div>
+      <div class="esp"><div class="en"><i></i>Endoscopista</div><small>Exames do sistema digestivo.</small></div>
+      <div class="esp"><div class="en"><i></i>Gastroenterologista</div><small>Estômago, intestino e fígado.</small></div>
+      <div class="esp"><div class="en"><i></i>Hematologista</div><small>Sangue, anemia e coagulação.</small></div>
+      <div class="esp"><div class="en"><i></i>Homeopata</div><small>Abordagem integrativa da saúde.</small></div>
+      <div class="esp"><div class="en"><i></i>Infectologista</div><small>Infecções por vírus e bactérias.</small></div>
+      <div class="esp"><div class="en"><i></i>Cirurgião Geral</div><small>Avaliação e tratamento cirúrgico.</small></div>
+      <div class="esp"><div class="en"><i></i>Cirurgião Cardiovascular</div><small>Coração e grandes vasos.</small></div>
+      <div class="esp"><div class="en"><i></i>Cirurgião do Ap. Digestivo</div><small>Órgãos do sistema digestivo.</small></div>
+      <div class="esp"><div class="en"><i></i>Cirurgião de Cabeça e Pescoço</div><small>Tireoide, tumores e região cervical.</small></div>
+      <div class="esp"><div class="en"><i></i>Cirurgião da Mão</div><small>Lesões e função das mãos.</small></div>
+      <div class="esp"><div class="en"><i></i>Cirurgião Oncológico</div><small>Tratamento cirúrgico de tumores.</small></div>
+      <div class="esp"><div class="en"><i></i>Cirurgião Pediátrico</div><small>Cirurgias em bebês e crianças.</small></div>
+      <div class="esp"><div class="en"><i></i>Cirurgião Plástico</div><small>Reconstrução, estética e correções.</small></div>
+      <div class="esp"><div class="en"><i></i>Cirurgião Torácico</div><small>Tórax, pulmões e pleura.</small></div>
+      <div class="esp"><div class="en"><i></i>Cirurgião Vascular</div><small>Veias, artérias e circulação.</small></div>
+      <div class="esp"><div class="en"><i></i>Oftalmologista</div><small>Visão, olhos e doenças oculares.</small></div>
+      <div class="esp"><div class="en"><i></i>Oncologista</div><small>Diagnóstico e tratamento do câncer.</small></div>
+      <div class="esp"><div class="en"><i></i>Pneumologista</div><small>Pulmões e respiração.</small></div>
+      <div class="esp"><div class="en"><i></i>Radioterapeuta</div><small>Tratamento do câncer por radioterapia.</small></div>
+      <div class="esp"><div class="en"><i></i>Médico do Esporte</div><small>Desempenho e prevenção de lesões.</small></div>
+      <div class="esp"><div class="en"><i></i>Mastologista</div><small>Saúde das mamas.</small></div>
+      <div class="esp"><div class="en"><i></i>Médico de Família</div><small>Saúde integral de pessoas e famílias.</small></div>
+      <div class="esp"><div class="en"><i></i>Fisiatra</div><small>Reabilitação, dor e função.</small></div>
+      <div class="esp"><div class="en"><i></i>Médico Preventivista</div><small>Prevenção e promoção da saúde.</small></div>
+      <div class="esp"><div class="en"><i></i>Nefrologista</div><small>Rins, pressão alta e doenças renais.</small></div>
+      <div class="esp"><div class="en"><i></i>Neurologista</div><small>Cérebro, nervos e coluna.</small></div>
+      <div class="esp"><div class="en"><i></i>Nutrólogo</div><small>Nutrição, metabolismo e alimentação.</small></div>
+      <div class="esp"><div class="en"><i></i>Reumatologista</div><small>Dores articulares e autoimunes.</small></div>
+      <div class="esp"><div class="en"><i></i>Otorrinolaringologista</div><small>Ouvido, nariz e garganta.</small></div>
+      <div class="esp"><div class="en"><i></i>Pediatra</div><small>Saúde de bebês, crianças e adolescentes.</small></div>
+      <div class="esp"><div class="en"><i></i>Psiquiatra</div><small>Saúde mental, emoções e bem-estar.</small></div>
+      <div class="esp"><div class="en"><i></i>Urologista</div><small>Trato urinário e saúde masculina.</small></div>
+      <div class="esp"><div class="en"><i></i>Nutricionista</div><small>Alimentação e hábitos saudáveis.</small></div>
+  </div>
+  <p class="esp-more reveal">E muitas outras — sempre com acolhimento, agilidade e segurança.</p>
+</section>
+
+<!-- VITAL SCAN TEASER -->
+<section class="sec wrap" style="padding-top:0">
+  <div class="vsband reveal">
+    <div class="vsl">
+      <span class="vspill"><span class="d" style="width:7px;height:7px;border-radius:50%;background:#7fe0f0;display:inline-block"></span>Tecnologia exclusiva</span>
+      <h2>Vital Scan: seus sinais vitais em 30 segundos</h2>
+      <p>Uma selfie em vídeo é o suficiente. A tecnologia de escaneamento facial da Lume analisa o fluxo sanguíneo e gera um relatório instantâneo de bem-estar — de forma rápida, não invasiva e segura.</p>
+      <div class="vsstats">
+        <div><span class="vn">30s</span><small>para o resultado</small></div>
+        <div><span class="vn">30+</span><small>indicadores vitais</small></div>
+        <div><span class="vn">100%</span><small>não invasivo</small></div>
+      </div>
+      <a href="vital-scan.html" class="btn btn-light" style="margin-top:26px">Conhecer o Vital Scan →</a>
+    </div>
+    <div class="vscard">
+      <div class="row"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(127,224,240,.18)"/><path d="M7 12.5l3 3 7-7" stroke="#7fe0f0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Frequência cardíaca e respiratória</div>
+      <div class="row"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(127,224,240,.18)"/><path d="M7 12.5l3 3 7-7" stroke="#7fe0f0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Níveis de estresse e bem-estar</div>
+      <div class="row"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(127,224,240,.18)"/><path d="M7 12.5l3 3 7-7" stroke="#7fe0f0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Indicadores cardiovasculares</div>
+      <div class="row"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(127,224,240,.18)"/><path d="M7 12.5l3 3 7-7" stroke="#7fe0f0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Relatório instantâneo e seguro</div>
+    </div>
+  </div>
+</section>
+
 <section class="sec wrap" id="planos">
   <div class="sec-head center reveal">
     <span class="pill"><span class="d"></span>Nossos planos</span>
@@ -669,8 +781,8 @@
         <div class="ptagline">Corpo e mente, para toda a família.</div>
         <div class="pprice"><span class="cur">R$</span><span class="val">76</span><span class="per">,00 /mês</span></div>
         <ul class="pfeats">
-          <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(21,184,207,.16)"/><path d="M8 12.5l2.5 2.5 5-5" stroke="#15b8cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Tudo do Familiar</li>
-          <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(21,184,207,.16)"/><path d="M8 12.5l2.5 2.5 5-5" stroke="#15b8cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Médicos especialistas inclusos</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(21,184,207,.16)"/><path d="M8 12.5l2.5 2.5 5-5" stroke="#15b8cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Clínico geral 24h + especialidades mediante agendamento</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(21,184,207,.16)"/><path d="M8 12.5l2.5 2.5 5-5" stroke="#15b8cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Acesso ao Vital Scan</li>
           <li class="club"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(35,80,214,.16)"/><path d="M8 12.5l2.5 2.5 5-5" stroke="#2350d6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Clube de Benefícios incluso</li>
         </ul>
         <a href="construcao.html" class="btn btn-primary" style="justify-content:center">Quero contratar →</a>
@@ -684,7 +796,7 @@
       <div class="pcard reveal">
         <div class="pname">Psicologia · 2 sessões</div>
         <div class="ptagline">Comece a cuidar da sua mente.</div>
-        <div class="pprice"><span class="cur">R$</span><span class="val">100</span><span class="per">/pacote</span></div>
+        <div class="pprice"><span class="cur">R$</span><span class="val">100</span><span class="per">,00 /mês</span></div>
         <ul class="pfeats">
           <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(21,184,207,.16)"/><path d="M8 12.5l2.5 2.5 5-5" stroke="#15b8cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> 2 sessões com psicólogo</li>
           <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(21,184,207,.16)"/><path d="M8 12.5l2.5 2.5 5-5" stroke="#15b8cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Agendamento flexível</li>
@@ -696,7 +808,7 @@
         <span class="pbadge">Acompanhamento</span>
         <div class="pname">Psicologia · 4 sessões</div>
         <div class="ptagline">Continuidade para a sua jornada.</div>
-        <div class="pprice"><span class="cur">R$</span><span class="val">185</span><span class="per">/pacote</span></div>
+        <div class="pprice"><span class="cur">R$</span><span class="val">185</span><span class="per">,00 /mês</span></div>
         <ul class="pfeats">
           <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(21,184,207,.16)"/><path d="M8 12.5l2.5 2.5 5-5" stroke="#15b8cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> 4 sessões com psicólogo</li>
           <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(21,184,207,.16)"/><path d="M8 12.5l2.5 2.5 5-5" stroke="#15b8cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Melhor valor por sessão</li>
@@ -719,7 +831,7 @@
           <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(21,184,207,.16)"/><path d="M8 12.5l2.5 2.5 5-5" stroke="#15b8cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Atendimento ilimitado</li>
           <li class="club"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(35,80,214,.16)"/><path d="M8 12.5l2.5 2.5 5-5" stroke="#2350d6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Clube de Benefícios incluso</li>
         </ul>
-        <a href="construcao.html" class="btn btn-ghost">Entre em contato</a>
+        <a href="https://wa.me/5541998190259?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20a%20Lume%20Sa%C3%BAde%20Digital." class="btn btn-ghost" target="_blank" rel="noopener">Entre em contato</a>
       </div>
       <div class="pcard feat reveal">
         <span class="pbadge">Premium</span>
@@ -731,7 +843,7 @@
           <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(21,184,207,.16)"/><path d="M8 12.5l2.5 2.5 5-5" stroke="#15b8cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Vital Scan — triagem inteligente de saúde</li>
           <li class="club"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(35,80,214,.16)"/><path d="M8 12.5l2.5 2.5 5-5" stroke="#2350d6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Clube de Benefícios incluso</li>
         </ul>
-        <a href="construcao.html" class="btn btn-primary" style="justify-content:center">Entre em contato →</a>
+        <a href="https://wa.me/5541998190259?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20a%20Lume%20Sa%C3%BAde%20Digital." class="btn btn-primary" target="_blank" rel="noopener" style="justify-content:center">Entre em contato →</a>
       </div>
     </div>
   </div>
@@ -740,6 +852,7 @@
     <span class="cg"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 9.5h20M6 15h4"/></svg></span>
     <b>Clube de Benefícios Lume</b>
     <span>incluso nos planos Plus, Familiar, Psicologia e Empresarial — descontos em farmácias, exames e muito mais.</span>
+    <a href="clube.html" class="btn btn-ghost" style="margin-left:auto;white-space:nowrap">Saiba mais →</a>
   </div>
 </section>
 
@@ -776,7 +889,7 @@
       <h2>Ficou com alguma dúvida? A gente te ajuda.</h2>
       <p>Envie sua mensagem e nossa equipe entrará em contato em breve com as informações que você precisa.</p>
       <div class="cinfo">
-        <a href="construcao.html"><span class="ci"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0-9-9c0 1.6.4 3 1.1 4.3L3 21l4.7-1.1A8.9 8.9 0 0 0 12 21Z"/></svg></span><span>WhatsApp<small>Atendimento rápido e direto</small></span></a>
+        <a href="https://wa.me/5541998190259?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20a%20Lume%20Sa%C3%BAde%20Digital." target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0-9-9c0 1.6.4 3 1.1 4.3L3 21l4.7-1.1A8.9 8.9 0 0 0 12 21Z"/></svg></span><span>WhatsApp<small>Atendimento rápido e direto</small></span></a>
         <a href="mailto:contato@lumesaude.com.br"><span class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span>contato@lumesaude.com.br<small>Resposta em até 24h úteis</small></span></a>
       </div>
     </div>
@@ -819,7 +932,7 @@
   </div>
 </footer>
 
-<a class="wa-float" href="construcao.html" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.6 4.7-1.2A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.3-1.7-1.3-3.2s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.8-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4.1.2.1.9-.1 1.5Z"/></svg></a>
+<a class="wa-float" href="https://wa.me/5541998190259?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20a%20Lume%20Sa%C3%BAde%20Digital." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.6 4.7-1.2A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.3-1.7-1.3-3.2s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.8-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4.1.2.1.9-.1 1.5Z"/></svg></a>
 
 <script>
 /* ---- password gate ---- */
@@ -922,6 +1035,29 @@ function initProto(el){
   render();
 }
 document.querySelectorAll('.proto').forEach(initProto);
+
+/* plans tabs */
+(function(){
+  const tabs=document.querySelectorAll('.ptab');
+  const groups=document.querySelectorAll('.pgroup');
+  function revealGroup(g){
+    g.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+  }
+  // ensure the default (visible) group's cards are shown on load
+  groups.forEach(function(g){if(g.classList.contains('show'))revealGroup(g);});
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      const key=t.dataset.p;
+      tabs.forEach(function(x){x.classList.remove('active');});
+      t.classList.add('active');
+      groups.forEach(function(g){
+        const on=g.dataset.p===key;
+        g.classList.toggle('show',on);
+        if(on)revealGroup(g);
+      });
+    });
+  });
+})();
 
 /* visibility safety net — guarantees above-the-fold content shows even if
    animations are paused (iOS Low Power Mode) or disabled (Reduce Motion) */
