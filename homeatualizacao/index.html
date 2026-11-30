@@ -27,6 +27,7 @@ a{color:#2350d6}a:hover{color:#0e1f4d}
 .spec[aria-pressed="true"] .chip{background:linear-gradient(100deg,#15b8cf,#2350d6);color:#fff}
 html{scroll-behavior:smooth}
 .proto-bar{position:sticky;top:0;z-index:50;background:#fff4dc;color:#6b4700;font:600 13px/1.4 'Plus Jakarta Sans',sans-serif;text-align:center;padding:8px 16px}
+@media (max-width:760px){.navlinks{display:none !important}#banner-psicologia{padding:12px 12px 4px !important}.psi-banner{padding:26px 18px !important;gap:22px !important;border-radius:26px !important}.psi-title{font-size:36px !important}.psi-text{font-size:16px !important}.psi-cards{grid-template-columns:1fr 1fr !important;gap:10px !important}.psi-card{padding:22px 12px 14px !important;gap:6px !important;border-radius:20px !important}.psi-card > span:first-child{font-size:16px !important}.psi-price{font-size:34px !important}.psi-tag{font-size:10px !important;padding:5px 10px !important}}
 </style>
 </head>
 <body>
@@ -35,12 +36,12 @@ html{scroll-behavior:smooth}
 
 <!-- NAV -->
 <header style="border-bottom:1px solid #e4ebf3;background:#ffffff">
-<nav style="max-width:1240px;margin:0 auto;padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<nav style="max-width:1320px;margin:0 auto;padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
 <div style="display:flex;align-items:center;gap:10px">
 <span style="width:36px;height:36px;border-radius:12px;background:linear-gradient(100deg,#15b8cf,#2350d6);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px">L</span>
 <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px">Lume <span style="font-weight:500;color:#4a5878">Saúde Digital</span></span>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:22px;font-size:15px;font-weight:500;color:#4a5878">
+<div class="navlinks" style="display:flex;flex-wrap:wrap;gap:18px;font-size:14px;font-weight:500;color:#4a5878">
 <a href="#inicio" style="color:#4a5878;text-decoration:none">Início</a>
 <a href="#inicio" style="color:#4a5878;text-decoration:none">Serviços</a>
 <a href="#especialidades" style="color:#4a5878;text-decoration:none">Especialidades</a>
@@ -57,6 +58,43 @@ html{scroll-behavior:smooth}
 </nav>
 </header>
 
+<!-- BANNER PSICOLOGIA (antes da primeira rolagem) -->
+<section id="banner-psicologia" aria-label="Psicologia Lume" style="padding:20px 24px 8px;background:#ffffff">
+<div class="psi-banner" style="max-width:1240px;margin:0 auto;border-radius:32px;background:linear-gradient(120deg,#e1f6f9 0%,#ecf0fd 100%);padding:44px 52px;display:flex;flex-wrap:wrap;align-items:center;gap:36px;position:relative;overflow:hidden;box-sizing:border-box">
+<svg width="520" height="520" viewBox="0 0 520 520" aria-hidden="true" style="position:absolute;right:-160px;bottom:-220px;opacity:.7"><circle cx="260" cy="260" r="250" fill="none" stroke="#c4e9f0" stroke-width="2"></circle><circle cx="260" cy="260" r="190" fill="none" stroke="#c4e9f0" stroke-width="2"></circle><circle cx="260" cy="260" r="130" fill="none" stroke="#cdd7f7" stroke-width="2"></circle><circle cx="260" cy="260" r="70" fill="none" stroke="#cdd7f7" stroke-width="2"></circle></svg>
+
+<div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:18px;position:relative">
+<span style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:#ffffff;border-radius:999px;padding:7px 16px 7px 8px;font-size:14px;font-weight:700;color:#0b5f6c;box-shadow:0 6px 16px rgba(14,31,77,.06)">
+<span style="width:30px;height:30px;border-radius:50%;background:linear-gradient(100deg,#15b8cf,#2350d6);display:inline-flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></span>
+Psicologia Lume · saúde mental</span>
+<h2 class="psi-title" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:52px;line-height:1.03;font-weight:800;color:#0e1f4d;max-width:620px">Saúde também é <span style="background:linear-gradient(100deg,#15b8cf,#2350d6);-webkit-background-clip:text;background-clip:text;color:transparent">cuidar da mente.</span></h2>
+<p class="psi-text" style="margin:0;font-size:18px;line-height:1.55;color:#33506a;max-width:560px">Seu bem-estar merece atenção por inteiro. Conte com acompanhamento psicológico e agendamento flexível para incluir o cuidado emocional na sua rotina.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#psicologia" class="cta pri" style="padding:0 28px;min-height:58px;font-size:17px">Quero cuidar da minha mente →</a>
+<a href="https://wa.me/554184000617?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20Psicologia%20Lume." class="cta sec" style="padding:0 24px;min-height:58px;font-size:16px">Tirar dúvidas no WhatsApp</a>
+</div>
+</div>
+
+<div class="psi-cards" style="flex:0 1 500px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;position:relative">
+<a href="#psicologia" class="psi-card" style="text-decoration:none;color:#0e1f4d;background:#ffffff;border:1px solid #e9eef4;border-radius:26px;padding:26px 24px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 32px rgba(14,31,77,.07)">
+<span style="font-family:'Bricolage Grotesque',sans-serif;font-size:21px;font-weight:700">Psicologia · 2 sessões</span>
+<span style="font-size:15px;color:#5e6b82">Comece a cuidar da sua mente.</span>
+<span style="display:flex;align-items:baseline;gap:6px;margin-top:4px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800">R$</span><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:44px;font-weight:800;line-height:1;letter-spacing:-.02em" class="psi-price">100</span><span style="font-size:15px;color:#8a97ad;white-space:nowrap">,00 /mês</span></span>
+<span style="font-size:15px;font-weight:700;color:#2350d6">Conhecer →</span>
+</a>
+<a href="#psicologia" class="psi-card" style="text-decoration:none;color:#0e1f4d;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(160deg,#15b8cf,#2350d6) border-box;border:2px solid transparent;border-radius:26px;padding:25px 23px 21px;display:flex;flex-direction:column;gap:10px;position:relative;box-shadow:0 18px 40px rgba(35,80,214,.14)">
+<span style="position:absolute;top:-15px;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(100deg,#15b8cf,#2350d6);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:7px 16px;border-radius:999px" class="psi-tag">Acompanhamento</span>
+<span style="font-family:'Bricolage Grotesque',sans-serif;font-size:21px;font-weight:700">Psicologia · 4 sessões</span>
+<span style="font-size:15px;color:#5e6b82">Continuidade para a sua jornada.</span>
+<span style="display:flex;align-items:baseline;gap:6px;margin-top:4px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800">R$</span><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:44px;font-weight:800;line-height:1;letter-spacing:-.02em" class="psi-price">185</span><span style="font-size:15px;color:#8a97ad;white-space:nowrap">,00 /mês</span></span>
+<span style="font-size:15px;font-weight:700;color:#2350d6">Melhor valor por sessão →</span>
+</a>
+<p style="margin:0;grid-column:1 / -1;font-size:13px;color:#4a6079">Serviço contratado à parte das assinaturas médicas. Pacotes com tempo de expiração.</p>
+</div>
+</div>
+</section>
+
+
 <!-- HERO compacto (sem alteração de conteúdo) -->
 <section id="inicio" style="background:#f3f8fc">
 <div style="max-width:1240px;margin:0 auto;padding:56px 24px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between">
@@ -66,7 +104,7 @@ html{scroll-behavior:smooth}
 <p style="margin:16px 0 0;font-size:18px;line-height:1.55;color:#4a5878;max-width:560px">Consultas com clínico geral, especialistas e psicólogos na palma da sua mão.</p>
 </div>
 <div style="flex:0 1 360px;background:#ffffff;border:1px solid #dbe5f0;border-radius:20px;padding:20px 24px;font-size:14px;color:#4a5878;line-height:1.5">
-<strong style="color:#0e1f4d">Protótipo para aprovação.</strong> Topo do site mantido como está. As alterações estão nas seções <a href="#assinaturas">Assinaturas</a>, <a href="#especialidades">Especialidades</a> e <a href="#psicologia">Psicologia</a>.
+<strong style="color:#0e1f4d">Protótipo para aprovação.</strong> Topo do site mantido como está. As alterações estão no <a href="#banner-psicologia">banner de Psicologia</a> e nas seções <a href="#assinaturas">Assinaturas</a>, <a href="#especialidades">Especialidades</a> e <a href="#psicologia">Psicologia</a>.
 </div>
 </div>
 </section>
