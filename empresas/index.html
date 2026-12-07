@@ -60,6 +60,8 @@
   fieldset{border:none}
   legend{font-family:'Bricolage Grotesque';font-weight:600;font-size:17px;color:var(--navy);margin-bottom:12px}
   .sub{margin-top:26px;padding-top:24px;border-top:1px dashed var(--line)}
+  .sub > legend{float:left;width:100%}
+  .sub > legend + *{clear:both}
   .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
   .plan{position:relative;cursor:pointer}
   .plan input{position:absolute;opacity:0;pointer-events:none}
@@ -155,6 +157,17 @@
       <label class="f c4">E-mail do responsável<input id="e-email" type="email" autocomplete="email" required><span class="err"></span></label>
       <label class="f c4">Telefone do responsável<input id="e-tel" inputmode="tel" placeholder="(00) 00000-0000" required><span class="err"></span></label>
     </div>
+    <fieldset class="sub">
+      <legend>Assinatura contratada pela empresa</legend>
+      <p class="hint" style="font-size:13.5px;margin:-6px 0 12px">Vale para todos os colaboradores e dependentes cadastrados.</p>
+      <div class="plans" role="radiogroup" aria-label="Assinatura contratada">
+        <label class="plan"><input type="radio" name="e-plano" value="cg"><span class="box"><span class="tick"></span><b>Lume Saúde</b><span>Clínico geral 24h, ilimitado</span></span></label>
+        <label class="plan"><input type="radio" name="e-plano" value="plus"><span class="box"><span class="tick"></span><b>Lume Saúde Plus</b><span>Clínico geral + 12 especialidades médicas</span></span></label>
+        <label class="plan"><input type="radio" name="e-plano" value="tc"><span class="box"><span class="tick"></span><b>Total Care</b><span>Tudo do Plus + 36 especialidades médicas</span></span></label>
+      </div>
+      <span class="err" data-err="e-plano"></span>
+      <div class="addon"><label class="check"><input type="checkbox" id="e-psi"><span><b>A empresa também contratou Psicologia</b><br><span class="hint" style="font-size:13px">Marque apenas se a Psicologia faz parte do contrato.</span></span></label></div>
+    </fieldset>
   </section>
 
   <!-- 2. COLABORADOR -->
@@ -174,17 +187,6 @@
           <label class="f c2">Cidade<input name="cidade"></label>
           <label class="f c2">UF<select name="uf"><option value=""></option></select></label>
         </div>
-      </fieldset>
-
-      <fieldset class="sub">
-        <legend>Assinatura do colaborador <span class="req" style="color:var(--blue)">*</span></legend>
-        <div class="plans" role="radiogroup">
-          <label class="plan"><input type="radio" name="plano" value="cg"><span class="box"><span class="tick"></span><b>Lume Saúde</b><span>Clínico geral 24h, ilimitado</span></span></label>
-          <label class="plan"><input type="radio" name="plano" value="plus"><span class="box"><span class="tick"></span><b>Lume Saúde Plus</b><span>Clínico geral + 12 especialidades médicas</span></span></label>
-          <label class="plan"><input type="radio" name="plano" value="tc"><span class="box"><span class="tick"></span><b>Total Care</b><span>Tudo do Plus + 36 especialidades médicas</span></span></label>
-        </div>
-        <span class="err" data-err="plano"></span>
-        <div class="addon"><label class="check"><input type="checkbox" name="psi"><span><b>Incluir Psicologia</b><br><span class="hint" style="font-size:13px">Serviço contratado à parte, conforme o contrato da empresa.</span></span></label></div>
       </fieldset>
 
       <fieldset class="sub">
@@ -294,6 +296,9 @@ function fillUF(sel) { if (sel.options.length > 1) return; UFS.forEach(function 
 var EMP = { razao: '#e-razao', cnpj: '#e-cnpj', resp: '#e-resp', email: '#e-email', tel: '#e-tel' };
 bindMask($('#e-cnpj'), maskCNPJ); bindMask($('#e-tel'), maskTel);
 Object.keys(EMP).forEach(function (k) { $(EMP[k]).addEventListener('input', function () { state.empresa[k] = $(EMP[k]).value; save(); }); });
+$$('[name="e-plano"]').forEach(function (r) { r.addEventListener('change', function () { state.empresa.plano = r.value; $('[data-err="e-plano"]').textContent = ''; save(); render(); }); });
+$('#e-psi').addEventListener('change', function () { state.empresa.psi = $('#e-psi').checked; save(); render(); });
+function syncEmpresaPlan() { $$('[name="e-plano"]').forEach(function (r) { r.checked = r.value === state.empresa.plano; }); $('#e-psi').checked = !!state.empresa.psi; }
 function validEmpresa() {
   var ok = true;
   ok = setErr($('#e-razao'), $('#e-razao').value.trim() ? '' : 'Informe a razão social.') && ok;
@@ -301,6 +306,7 @@ function validEmpresa() {
   ok = setErr($('#e-resp'), $('#e-resp').value.trim() ? '' : 'Informe o nome do responsável.') && ok;
   ok = setErr($('#e-email'), /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#e-email').value) ? '' : 'E-mail inválido.') && ok;
   ok = setErr($('#e-tel'), digits($('#e-tel').value).length >= 10 ? '' : 'Telefone inválido.') && ok;
+  var pe = $('[data-err="e-plano"]'); pe.textContent = state.empresa.plano ? '' : 'Escolha a assinatura contratada.'; ok = !!state.empresa.plano && ok;
   return ok;
 }
 
@@ -375,14 +381,13 @@ function allCPFs(except) {
 }
 function readForm() {
   var ok = true, used = allCPFs(editing), seen = {};
-  var t = { nome: F.nome.value.trim(), cpf: digits(F.cpf.value), nasc: F.nasc.value, email: F.email.value.trim(), cel: F.cel.value, cep: F.cep.value, end: F.end.value.trim(), cidade: F.cidade.value.trim(), uf: F.uf.value, plano: (F.querySelector('[name="plano"]:checked') || {}).value, psi: F.psi.checked, deps: [] };
+  var t = { nome: F.nome.value.trim(), cpf: digits(F.cpf.value), nasc: F.nasc.value, email: F.email.value.trim(), cel: F.cel.value, cep: F.cep.value, end: F.end.value.trim(), cidade: F.cidade.value.trim(), uf: F.uf.value, deps: [] };
   ok = setErr(F.nome, t.nome.split(/\s+/).length >= 2 ? '' : 'Informe nome e sobrenome.') && ok;
   var cpfMsg = !validCPF(t.cpf) ? 'CPF inválido.' : used[t.cpf] ? 'Este CPF já foi cadastrado (' + used[t.cpf] + ').' : '';
   ok = setErr(F.cpf, cpfMsg) && ok; seen[t.cpf] = 1;
   ok = setErr(F.nasc, validDate(t.nasc) ? '' : 'Informe uma data válida.') && ok;
   ok = setErr(F.email, !t.email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t.email) ? '' : 'E-mail inválido.') && ok;
   ok = setErr(F.cel, digits(t.cel).length >= 10 ? '' : 'Informe um celular com DDD.') && ok;
-  var pe = $('[data-err="plano"]'); pe.textContent = t.plano ? '' : 'Escolha a assinatura do colaborador.'; ok = !!t.plano && ok;
   $$('#deps .dep').forEach(function (d) {
     var g = function (n) { return $('[name="' + n + '"]', d); };
     var dep = { nome: g('dnome').value.trim(), cpf: digits(g('dcpf').value), nasc: g('dnasc').value, same: g('dsame').checked, email: g('demail').value.trim(), cel: g('dcel').value, cep: g('dcep').value, end: g('dend').value.trim(), cidade: g('dcidade').value.trim(), uf: g('duf').value };
@@ -404,13 +409,12 @@ function resetForm() {
 function fillForm(c) {
   resetForm();
   F.nome.value = c.nome; F.cpf.value = maskCPF(c.cpf); F.nasc.value = c.nasc; F.email.value = c.email; F.cel.value = c.cel; F.cep.value = c.cep; F.end.value = c.end; F.cidade.value = c.cidade; F.uf.value = c.uf;
-  var r = F.querySelector('[name="plano"][value="' + c.plano + '"]'); if (r) r.checked = true; F.psi.checked = !!c.psi;
   if (c.deps.length) { setDeps(true); $('#deps').innerHTML = ''; c.deps.forEach(function (d) { addDep(d); }); }
 }
 F.addEventListener('submit', function (e) {
   e.preventDefault();
   var t = readForm();
-  if (!t) { var b = $('.bad', F) || $('[data-err="plano"]'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'center' }); toast('Confira os campos destacados.'); return; }
+  if (!t) { var b = $('.bad', F); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'center' }); toast('Confira os campos destacados.'); return; }
   if (editing >= 0) { state.colabs[editing] = t; toast('Colaborador atualizado.'); } else { state.colabs.push(t); toast(t.nome.split(' ')[0] + ' foi adicionado à lista.'); }
   save(); resetForm(); render();
   F.nome.focus({ preventScroll: true });
@@ -428,8 +432,8 @@ function render() {
       return '<div class="item"><div class="item-top">' +
         '<span class="av" aria-hidden="true">' + esc(initials(c.nome)) + '</span>' +
         '<div class="who"><b>' + esc(c.nome) + '</b><span>CPF ' + esc(maskCPF(c.cpf)) + ' · ' + esc(brDate(c.nasc)) + ' · ' + esc(c.cel) + '</span></div>' +
-        '<span class="chip' + (c.plano === 'tc' ? ' tc' : '') + '">' + esc(PLAN_NAMES[c.plano]) + '</span>' +
-        (c.psi ? '<span class="chip psi">+ Psicologia</span>' : '') +
+        (state.empresa.plano ? '<span class="chip' + (state.empresa.plano === 'tc' ? ' tc' : '') + '">' + esc(PLAN_NAMES[state.empresa.plano]) + '</span>' : '') +
+        (state.empresa.psi ? '<span class="chip psi">+ Psicologia</span>' : '') +
         '<span class="chip">' + (c.deps.length ? c.deps.length + (c.deps.length > 1 ? ' dependentes' : ' dependente') : 'Sem dependentes') + '</span>' +
         '<button type="button" class="btn-link" data-edit="' + i + '">Editar</button>' +
         '<button type="button" class="btn-link danger" data-del="' + i + '">Excluir</button>' +
@@ -452,11 +456,11 @@ $('#lgpd').addEventListener('change', updateActions);
 /* ================== Planilha no formato Rapidoc (aba TITULAR) ================== */
 var HEAD = ['NOME', 'C P F', 'DATA NASC.', 'E M A I L', 'TEL. CEL.', 'CEP', 'ENDEREÇO', 'CIDADE', 'UF', 'TIPO DE PLANO', 'TIPO DE PAGAMENTO', 'Holder (CPF Titular)'];
 var WIDTHS = [38, 17, 14, 26, 17, 12, 34, 18, 6, 15, 17, 20];
-function planCode(c) { var p = PLAN_CODES[c.plano].split(','); if (c.psi) p.push(PSI_CODE); return p.sort(function (a, b) { return a - b; }).join(','); }
+function planCode() { var p = PLAN_CODES[state.empresa.plano].split(','); if (state.empresa.psi) p.push(PSI_CODE); return p.sort(function (a, b) { return a - b; }).join(','); }
 function rows() {
   var out = [];
   state.colabs.forEach(function (c) {
-    out.push([c.nome.toUpperCase(), c.cpf, c.nasc, c.email, c.cel, c.cep, c.end.toUpperCase(), c.cidade.toUpperCase(), c.uf, planCode(c), PAYMENT_TYPE, '']);
+    out.push([c.nome.toUpperCase(), c.cpf, c.nasc, c.email, c.cel, c.cep, c.end.toUpperCase(), c.cidade.toUpperCase(), c.uf, planCode(), PAYMENT_TYPE, '']);
     c.deps.forEach(function (d) {
       var s = d.same !== false ? c : d;
       out.push([d.nome.toUpperCase(), d.cpf, d.nasc, s.email, s.cel, s.cep, (s.end || '').toUpperCase(), (s.cidade || '').toUpperCase(), s.uf, '', '', maskCPF(c.cpf)]);
@@ -516,7 +520,7 @@ function download() {
   a.href = url; a.download = fileName(); document.body.appendChild(a); a.click();
   setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1000);
 }
-$('#xlsx').addEventListener('click', function () { download(); toast('Planilha baixada.'); });
+$('#xlsx').addEventListener('click', function () { if (!state.empresa.plano) { $('#empresa').scrollIntoView({ behavior: 'smooth' }); $('[data-err="e-plano"]').textContent = 'Escolha a assinatura contratada.'; toast('Escolha a assinatura contratada pela empresa.'); return; } download(); toast('Planilha baixada.'); });
 $('#send').addEventListener('click', function () {
   if (!validEmpresa()) { $('#empresa').scrollIntoView({ behavior: 'smooth' }); toast('Preencha os dados da empresa.'); return; }
   download();
@@ -529,19 +533,20 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$
 
 /* ================== Exemplo para apresentação ================== */
 $('#demo').addEventListener('click', function () {
-  state.empresa = { razao: 'Exemplo Comércio Ltda', cnpj: '11.222.333/0001-81', resp: 'Mariana Souza', email: 'rh@exemplo.com.br', tel: '(41) 99876-5432' };
+  state.empresa = { razao: 'Exemplo Comércio Ltda', cnpj: '11.222.333/0001-81', resp: 'Mariana Souza', email: 'rh@exemplo.com.br', tel: '(41) 99876-5432', plano: 'plus', psi: false };
   state.colabs = [
-    { nome: 'Carlos Eduardo Lima', cpf: '52998224725', nasc: '1988-04-12', email: 'carlos@exemplo.com.br', cel: '(41) 99123-4567', cep: '80010-000', end: 'Rua XV de Novembro, 100, Centro', cidade: 'Curitiba', uf: 'PR', plano: 'plus', psi: false, deps: [] },
-    { nome: 'Fernanda Alves Rocha', cpf: '11144477735', nasc: '1991-09-03', email: 'fernanda@exemplo.com.br', cel: '(41) 98765-4321', cep: '81570-000', end: 'Rua das Flores, 250, Boqueirão', cidade: 'Curitiba', uf: 'PR', plano: 'tc', psi: true,
+    { nome: 'Carlos Eduardo Lima', cpf: '52998224725', nasc: '1988-04-12', email: 'carlos@exemplo.com.br', cel: '(41) 99123-4567', cep: '80010-000', end: 'Rua XV de Novembro, 100, Centro', cidade: 'Curitiba', uf: 'PR', deps: [] },
+    { nome: 'Fernanda Alves Rocha', cpf: '11144477735', nasc: '1991-09-03', email: 'fernanda@exemplo.com.br', cel: '(41) 98765-4321', cep: '81570-000', end: 'Rua das Flores, 250, Boqueirão', cidade: 'Curitiba', uf: 'PR',
       deps: [{ nome: 'Rafael Rocha Alves', cpf: '15350946056', nasc: '2016-02-20', same: true }, { nome: 'Lucas Rocha Alves', cpf: '39053344705', nasc: '1989-11-15', same: true }] }
   ];
-  Object.keys(EMP).forEach(function (k) { $(EMP[k]).value = state.empresa[k]; });
+  Object.keys(EMP).forEach(function (k) { $(EMP[k]).value = state.empresa[k]; }); syncEmpresaPlan();
   save(); resetForm(); render(); toast('Exemplo carregado.');
 });
 
 /* ================== Início ================== */
 load();
 Object.keys(EMP).forEach(function (k) { if (state.empresa[k]) $(EMP[k]).value = state.empresa[k]; });
+syncEmpresaPlan();
 render();
 </script>
 </body>
